@@ -12,3 +12,7 @@ python manage.py migrate --no-input
 if [ -n "$DJANGO_SUPERUSER_USERNAME" ]; then
   python manage.py createsuperuser --no-input || true
 fi
+
+# Seed the sample knowledge doc + eval questions (skips anything already
+# present). Keeps a fresh database from starting with an empty knowledge base.
+python manage.py seed_eval --sample-doc || true
